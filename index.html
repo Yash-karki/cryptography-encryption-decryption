@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureChat - End-to-End Encrypted Messaging</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <button class="back-button" id="backButton" onclick="goBackToHome()">
+                ← Back to Home
+            </button>
+            <h1>🔐 SecureChat</h1>
+            <p>End-to-End Encrypted Messaging</p>
+            <div class="encryption-status">
+                <span>AES-256 Encrypted</span>
+            </div>
+        </div>
+
+        <div class="user-setup">
+            <h3>Setup Your Secure Chat:</h3>
+            <div class="user-input">
+                <input type="text" id="usernameInput" placeholder="Your username..." maxlength="20">
+                <button onclick="setUsername()">Join Chat</button>
+            </div>
+            
+            <div class="encryption-method">
+                <h4>Choose Encryption Method:</h4>
+                <div class="method-selector">
+                    <button class="method-btn active" onclick="selectMethod('caesar')">Caesar Cipher</button>
+                    <button class="method-btn" onclick="selectMethod('substitution')">Substitution</button>
+                    <button class="method-btn" onclick="selectMethod('xor')">XOR Cipher</button>
+                    <button class="method-btn" onclick="selectMethod('vigenere')">Vigenère</button>
+                </div>
+                <div id="methodDescription">
+                    <strong>Caesar Cipher:</strong> Shifts each letter by a fixed number of positions in the alphabet.
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content" style="display: none;" id="mainContent">
+            <!-- Sender Panel -->
+            <div class="chat-panel">
+                <div class="panel-header sender-header">
+                    👤 SENDER <span class="user-badge sender-badge" id="senderName">You</span>
+                </div>
+                
+                <div class="sync-indicator">
+                    🔄 Messages are synchronized between sender and receiver
+                </div>
+                
+                <div class="chat-container">
+                    <div class="messages" id="senderMessages">
+                        <div class="welcome-message">
+                            <h3>📤 Sender Interface</h3>
+                            <p>Your messages will be encrypted and sent to the receiver.</p>
+                            <p>Check the console below to see the encrypted data!</p>
+                        </div>
+                    </div>
+
+                    <div class="input-area">
+                        <div class="input-container">
+                            <input type="text" id="messageInput" class="message-input" placeholder="Type your message..." maxlength="500">
+                            <button class="send-btn" onclick="sendMessage()">
+                                ➤
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Receiver Panel -->
+            <div class="receiver-panel">
+                <div class="panel-header receiver-header">
+                    👥 RECEIVER <span class="user-badge receiver-badge">Alice</span>
+                </div>
+                
+                <div class="sync-indicator">
+                    🔓 Decrypting incoming messages with shared key
+                </div>
+                
+                <div class="chat-container">
+                    <div class="receiver-messages" id="receiverMessages">
+                        <div class="welcome-message">
+                            <h3>📥 Receiver Interface</h3>
+                            <p>Encrypted messages are received and decrypted here.</p>
+                            <p>Only with the correct key can messages be read!</p>
+                        </div>
+                    </div>
+
+                    <div class="receiver-input-area">
+                        <div class="input-container">
+                            <input type="text" id="receiverInput" class="message-input" placeholder="Receiver can also send messages..." maxlength="500">
+                            <button class="send-btn" onclick="sendReceiverMessage()">
+                                ➤
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console Panel -->
+        <div class="console-header" style="display: none;" id="consoleHeader">
+            📋 Message Console - See your encrypted messages here
+        </div>
+        <div class="console-panel" style="display: none;" id="consolePanel">
+            <div style="text-align: center; color: #6c757d; font-style: italic;">
+                Console ready! Send a message to see encryption in action.
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
